@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Geografia - Versão Completa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f5e9;
+            color: #212121;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: #ffffff;
+            padding: 25px 35px;
+            border-radius: 10px;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+        h1 {
+            color: #1b5e20;
+            text-align: center;
+            border-bottom: 3px solid #388e3c;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #388e3c;
+            margin-top: 30px;
+            border-left: 6px solid #81c784;
+            padding-left: 10px;
+        }
+        .question-group {
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #f1f8e9;
+            border-radius: 8px;
+            border: 1px solid #c8e6c9;
+        }
+        .question-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px dashed #a5d6a7;
+        }
+        .question-item:last-child {
+            border-bottom: none;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            margin-right: 8px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #1b5e20;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            border: 3px solid #66bb6a;
+            background-color: #e8f5e9;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 8px;
+            display: none;
+        }
+        .instructions {
+            background-color: #fffde7;
+            padding: 15px;
+            border-left: 4px solid #ffeb3b;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🌳 Quiz Interativo de Geografia (CBMDF)</h1>
+
+        <div class="instructions">
+            Preencha todas as questões de **Relacionar Colunas**, **Múltipla Escolha** e **Julgamento C/E** baseadas nas informações do PDF anexado.
+        </div>
+
+        <form id="geography-quiz">
+
+            <div class="question-group">
+                <h2>1. Rios (Relacione as colunas - A/B)</h2>
+                <div class="question-item">
+                    <p>Correm apenas no período de chuva e secam durante as secas.</p>
+                    <input type="radio" id="q1_item1_a" name="q1_item1" value="A"><label for="q1_item1_a">A - Rios perenes ou rios permanentes</label><br>
+                    <input type="radio" id="q1_item1_b" name="q1_item1" value="B"><label for="q1_item1_b">B - Rios temporários</label>
+                </div>
+                <div class="question-item">
+                    <p>O fluxo de água é contínuo, nunca secam.</p>
+                    <input type="radio" id="q1_item2_a" name="q1_item2" value="A"><label for="q1_item2_a">A - Rios perenes ou rios permanentes</label><br>
+                    <input type="radio" id="q1_item2_b" name="q1_item2" value="B"><label for="q1_item2_b">B - Rios temporários</label>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2>2. Tempo Atmosférico (Assinale a correta)</h2>
+                <div class="question-item">
+                    <input type="radio" id="q2_op1" name="q2_choice" value="errada1"><label for="q2_op1">média das condições climáticas de uma região ao longo de décadas.</label><br>
+                    <input type="radio" id="q2_op2" name="q2_choice" value="correta"><label for="q2_op2">combinação dos elementos do clima em determinado local e momento.</label><br>
+                    <input type="radio" id="q2_op3" name="q2_choice" value="errada2"><label for="q2_op3">variação das estações do ano ao longo do tempo.</label><br>
+                    <input type="radio" id="q2_op4" name="q2_choice" value="errada3"><label for="q2_op4">quantidade de chuva acumulada em uma região durante o ano.</label><br>
+                    <input type="radio" id="q2_op5" name="q2_choice" value="errada4"><label for="q2_op5">classificação climática baseada em latitudes e altitudes.</label>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2>3. Clima e Tempo Atmosférico (Julgue C para Correta e E para Errada)</h2>
+                <div class="question-item">
+                    <p>3.1. O tempo atmosférico é uma condição momentânea que pode mudar ao longo do mesmo dia.</p>
+                    <input type="radio" id="q3_item1_c" name="q3_item1" value="C"><label for="q3_item1_c">C (Correta)</label>
+                    <input type="radio" id="q3_item1_e" name="q3_item1" value="E"><label for="q3_item1_e">E (Errada)</label>
+                </div>
+                <div class="question-item">
+                    <p>3.2. O clima representa as variações atmosféricas observadas ao longo de um único dia.</p>
+                    <input type="radio" id="q3_item2_c" name="q3_item2" value="C"><label for="q3_item2_c">C (Correta)</label>
+                    <input type="radio" id="q3_item2_e" name="q3_item2" value="E"><label for="q3_item2_e">E (Errada)</label>
+                </div>
+                <div class="question-item">
+                    <p>3.3. A sucessão de tempos atmosféricos ao longo dos anos, com certa regularidade, caracteriza o clima de um local.</p>
+                    <input type="radio" id="q3_item3_c" name="q3_item3" value="C"><label for="q3_item3_c">C (Correta)</label>
+                    <input type="radio" id="q3_item3_e" name="q3_item3" value="E"><label for="q3_item3_e">E (Errada)</label>
+                </div>
+                <div class="question-item">
+                    <p>3.4. O tempo atmosférico permanece constante em uma mesma região durante todas as estações do ano.</p>
+                    <input type="radio" id="q3_item4_c" name="q3_item4" value="C"><label for="q3_item4_c">C (Correta)</label>
+                    <input type="radio" id="q3_item4_e" name="q3_item4" value="E"><label for="q3_item4_e">E (Errada)</label>
+                </div>
+                <div class="question-item">
+                    <p>3.5. Os climas são classificados com base em elementos como temperatura e umidade.</p>
+                    <input type="radio" id="q3_item5_c" name="q3_item5" value="C"><label for="q3_item5_c">C (Correta)</label>
+                    <input type="radio" id="q3_item5_e" name="q3_item5" value="E"><label for="q3_item5_e">E (Errada)</label>
+                </div>
+            </div>
+            
+            <div class="question-group">
+                <h2>4. Zonas Climáticas (Relacione as colunas - 1, 2, 3)</h2>
+                <p><strong>Opções: (1) Zona Tropical, (2) Zonas Temperadas, (3) Zonas Polares</strong></p>
+                <div class="question-item">
+                    <p>4.1. Apresentam as temperaturas mais baixas do planeta.</p>
+                    <input type="radio" id="q4_item1_1" name="q4_item1" value="1"><label for="q4_item1_1"> (1) Zona Tropical</label>
+                    <input type="radio" id="q4_item1_2" name="q4_item1" value="2"><label for="q4_item1_2"> (2) Zonas Temperadas</label>
+                    <input type="radio" id="q4_item1_3" name="q4_item1" value="3"><label for="q4_item1_3"> (3) Zonas Polares</label>
+                </div>
+                <div class="question-item">
+                    <p>4.2. É a região mais iluminada e quente da Terra.</p>
+                    <input type="radio" id="q4_item2_1" name="q4_item2" value="1"><label for="q4_item2_1"> (1) Zona Tropical</label>
+                    <input type="radio" id="q4_item2_2" name="q4_item2" value="2"><label for="q4_item2_2"> (2) Zonas Temperadas</label>
+                    <input type="radio" id="q4_item2_3" name="q4_item2" value="3"><label for="q4_item2_3"> (3) Zonas Polares</label>
+                </div>
+                <div class="question-item">
+                    <p>4.3. Possuem temperaturas mais amenas, com variação entre verão e inverno.</p>
+                    <input type="radio" id="q4_item3_1" name="q4_item3" value="1"><label for="q4_item3_1"> (1) Zona Tropical</label>
+                    <input type="radio" id="q4_item3_2" name="q4_item3" value="2"><label for="q4_item3_2"> (2) Zonas Temperadas</label>
+                    <input type="radio" id="q4_item3_3" name="q4_item3" value="3"><label for="q4_item3_3"> (3) Zonas Polares</label>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2>5. Formações Vegetais (Julgue C para Certo e E para Errado)</h2>
+                <div class="question-item">
+                    <p>5.1. O cerrado e a mata atlântica são as formações vegetais brasileiras mais preservadas, devido à baixa interferência humana ao longo da história.</p>
+                    <input type="radio" id="q5_item1_c" name="q5_item1" value="C"><label for="q5_item1_c">C (Certo)</label>
+                    <input type="radio" id="q5_item1_e" name="q5_item1" value="E"><label for="q5_item1_e">E (Errado)</label>
+                </div>
+                <div class="question-item">
+                    <p>5.2. Originalmente, o cerrado ocupava uma vasta área no Brasil central, mas atualmente encontra-se bastante reduzido e fragmentado.</p>
+                    <input type="radio" id="q5_item2_c" name="q5_item2" value="C"><label for="q5_item2_c">C (Certo)</label>
+                    <input type="radio" id="q5_item2_e" name="q5_item2" value="E"><label for="q5_item2_e">E (Errado)</label>
+                </div>
+                <div class="question-item">
+                    <p>5.3. A ação humana, como a agropecuária e a mineração, contribui para a degradação do cerrado, afetando os solos, os rios e a biodiversidade local.</p>
+                    <input type="radio" id="q5_item3_c" name="q5_item3" value="C"><label for="q5_item3_c">C (Certo)</label>
+                    <input type="radio" id="q5_item3_e" name="q5_item3" value="E"><label for="q5_item3_e">E (Errado)</label>
+                </div>
+                <div class="question-item">
+                    <p>5.4. As queimadas no cerrado são sempre naturais e ocorrem exclusivamente devido à queda de raios durante o período chuvoso.</p>
+                    <input type="radio" id="q5_item4_c" name="q5_item4" value="C"><label for="q5_item4_c">C (Certo)</label>
+                    <input type="radio" id="q5_item4_e" name="q5_item4" value="E"><label for="q5_item4_e">E (Errado)</label>
+                </div>
+                <div class="question-item">
+                    <p>5.5. Muitas queimadas no cerrado são provocadas por seres humanos, com o objetivo de preparar o solo para atividades agrícolas e pecuárias, o que agrava os impactos ambientais.</p>
+                    <input type="radio" id="q5_item5_c" name="q5_item5" value="C"><label for="q5_item5_c">C (Certo)</label>
+                    <input type="radio" id="q5_item5_e" name="q5_item5" value="E"><label for="q5_item5_e">E (Errado)</label>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2>6. Rios e Seus Elementos (Julgue C para Certo e E para Errado)</h2>
+                <div class="question-item">
+                    <p>6.1. A nascente é o ponto onde o rio termina seu percurso, desaguando em outro corpo d'água.</p>
+                    <input type="radio" id="q8_item1_c" name="q8_item1" value="C"><label for="q8_item1_c">C (Certo)</label>
+                    <input type="radio" id="q8_item1_e" name="q8_item1" value="E"><label for="q8_item1_e">E (Errado)</label>
+                </div>
+                <div class="question-item">
+                    <p>6.2. A foz de um rio pode ser um oceano, um lago ou outro rio.</p>
+                    <input type="radio" id="q8_item2_c" name="q8_item2" value="C"><label for="q8_item2_c">C (Certo)</label>
+                    <input type="radio" id="q8_item2_e" name="q8_item2" value="E"><label for="q8_item2_e">E (Errado)</label>
+                </div>
+                <div class="question-item">
+                    <p>6.3. O percurso que o rio faz desde a nascente até a foz é conhecido como curso do rio.</p>
+                    <input type="radio" id="q8_item3_c" name="q8_item3" value="C"><label for="q8_item3_c">C (Certo)</label>
+                    <input type="radio" id="q8_item3_e" name="q8_item3" value="E"><label for="q8_item3_e">E (Errado)</label>
+                </div>
+                <div class="question-item">
+                    <p>6.4. Afluentes são rios menores que deságuam em um rio principal, contribuindo com seu volume de água.</p>
+                    <input type="radio" id="q8_item4_c" name="q8_item4" value="C"><label for="q8_item4_c">C (Certo)</label>
+                    <input type="radio" id="q8_item4_e" name="q8_item4" value="E"><label for="q8_item4_e">E (Errado)</label>
+                </div>
+                <div class="question-item">
+                    <p>6.5. Um rio nunca pode desaguar em outro rio, apenas no mar ou em lagos.</p>
+                    <input type="radio" id="q8_item5_c" name="q8_item5" value="C"><label for="q8_item5_c">C (Certo)</label>
+                    <input type="radio" id="q8_item5_e" name="q8_item5" value="E"><label for="q8_item5_e">E (Errado)</label>
+                </div>
+            </div>
+
+            <button type="button" onclick="checkAnswers()">Verificar Respostas e Pontuação</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // Dados das respostas corretas para todas as 21 sub-questões
+        const correctAnswers = {
+            // Questão 1 (Rios - Relacionar A/B)
+            q1_item1: 'B', // Secam na seca = Temporários
+            q1_item2: 'A', // Fluxo contínuo = Perenes
+            
+            // Questão 2 (Tempo Atmosférico - Múltipla Escolha)
+            q2_choice: 'correta', // Combinação dos elementos do clima em determinado local e momento.
+            
+            // Questão 3 (Clima e Tempo - C/E)
+            q3_item1: 'C', // Tempo é momentâneo
+            q3_item2: 'E', // Clima é variação de anos
+            q3_item3: 'C', // Sucessão de tempos = Clima
+            q3_item4: 'E', // Tempo não é constante
+            q3_item5: 'C', // Classificação do clima usa temperatura e umidade
+            
+            // Questão 4 (Zonas Climáticas - Relacionar 1/2/3)
+            q4_item1: '3', // Mais baixas = Polares (3)
+            q4_item2: '1', // Mais quente/iluminada = Tropical (1)
+            q4_item3: '2', // Amenas, variação verão/inverno = Temperadas (2)
+
+            // Questão 5 (Formações Vegetais - C/E)
+            q5_item1: 'E', // Não são as mais preservadas
+            q5_item2: 'C', // Cerrado era vasto e está reduzido
+            q5_item3: 'C', // Ação humana degrada o cerrado
+            q5_item4: 'E', // Queimadas NÃO são sempre naturais
+            q5_item5: 'C', // Queimadas humanas agravam o impacto
+            
+            // Questão 6 (Rios e Elementos - C/E)
+            q8_item1: 'E', // Nascente é onde começa (e não termina)
+            q8_item2: 'C', // Foz pode ser oceano, lago ou outro rio
+            q8_item3: 'C', // Percurso = Curso do rio
+            q8_item4: 'C', // Afluentes deságuam no principal
+            q8_item5: 'E'  // Rio PODE desaguar em outro rio
+        };
+
+        function checkAnswers() {
+            const quizForm = document.getElementById('geography-quiz');
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+            const resultDiv = document.getElementById('result');
+
+            let allAnswered = true;
+
+            // Iterar sobre todas as respostas corretas e checar com os valores do formulário
+            for (const key in correctAnswers) {
+                const selectedValue = quizForm.elements[key] ? quizForm.elements[key].value : null;
+                
+                if (!selectedValue) {
+                    allAnswered = false;
+                    // Opcional: Destacar a questão que não foi respondida
+                    continue; 
+                }
+
+                if (selectedValue === correctAnswers[key]) {
+                    score++;
+                }
+            }
+            
+            if (!allAnswered) {
+                resultDiv.style.backgroundColor = '#ffcdd2';
+                resultDiv.style.borderColor = '#e53935';
+                resultDiv.innerHTML = '🚨 **Atenção!** Você precisa responder a **todas as questões** para calcular a pontuação final.';
+                resultDiv.style.display = 'block';
+                return;
+            }
+
+
+            // --- Exibir Resultado ---
+            const percentage = ((score / totalQuestions) * 100).toFixed(0);
+            
+            resultDiv.style.backgroundColor = '#e8f5e9';
+            resultDiv.style.borderColor = '#66bb6a';
+            resultDiv.style.display = 'block';
+
+            let feedback = '';
+            if (percentage < 60) {
+                feedback = 'Continue estudando! É preciso revisar os conceitos de clima, tempo e as formações vegetais brasileiras.';
+            } else if (percentage < 85) {
+                feedback = 'Muito bom! Você demonstrou um bom conhecimento. Revise os pontos em que errou para alcançar a excelência.';
+            } else {
+                feedback = 'Parabéns! Excelente resultado! Você domina os conceitos de hidrografia, clima e vegetação.';
+            }
+
+
+            resultDiv.innerHTML = `
+                <p>✅ Sua pontuação final é: <strong>${score} de ${totalQuestions}</strong></p>
+                <p>🎯 Aproveitamento: <strong>${percentage}%</strong></p>
+                <p>${feedback}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
